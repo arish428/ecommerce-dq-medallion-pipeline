@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111c33"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5eead4"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1040" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="40" y="70" font-family="DM Sans" font-size="40" font-weight="700" fill="#f8fafc">E-commerce Medallion Pipeline</text>
+  <text x="40" y="106" font-family="DM Sans" font-size="20" fill="#94a3b8">PySpark  ·  Apache Airflow  ·  Config-driven data-quality engine  ·  Quarantine  ·  Star schema  ·  CI</text>
+
+  <!-- Airflow band -->
+  <rect x="40" y="140" width="1520" height="64" rx="14" fill="#0f2a2e" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="62" y="170" font-family="DM Sans" font-size="17" font-weight="700" fill="#5eead4">APACHE AIRFLOW</text>
+  <text x="62" y="192" font-family="DM Sans" font-size="14" fill="#99f6e4">daily 05:00 · retries · max 1 active run</text>
+  <g font-family="DejaVu Sans Mono" font-size="15" fill="#ccfbf1">
+    <rect x="380" y="156" width="170" height="32" rx="8" fill="#134e4a"/><text x="465" y="177" text-anchor="middle">bronze_ingest</text>
+    <rect x="610" y="156" width="290" height="32" rx="8" fill="#134e4a"/><text x="755" y="177" text-anchor="middle">silver_clean_and_validate</text>
+    <rect x="960" y="156" width="120" height="32" rx="8" fill="#134e4a"/><text x="1020" y="177" text-anchor="middle">dq_gate</text>
+    <rect x="1140" y="156" width="200" height="32" rx="8" fill="#134e4a"/><text x="1240" y="177" text-anchor="middle">gold_star_schema</text>
+  </g>
+  <g stroke="#5eead4" stroke-width="2" marker-end="url(#arrTeal)">
+    <line x1="552" y1="172" x2="606" y2="172"/>
+    <line x1="902" y1="172" x2="956" y2="172"/>
+    <line x1="1082" y1="172" x2="1136" y2="172"/>
+  </g>
+
+  <!-- Sources -->
+  <text x="40" y="244" font-family="DM Sans" font-size="15" font-weight="700" fill="#94a3b8" letter-spacing="1.5">SOURCES</text>
+  <g font-family="DejaVu Sans Mono" font-size="14" fill="#e2e8f0">
+    <rect x="40" y="262" width="190" height="96" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="58" y="292">customers.csv</text>
+    <text x="58" y="316">products.csv</text>
+    <text x="58" y="340">orders.csv</text>
+    <rect x="40" y="368" width="190" height="40" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="58" y="393">order_items.csv</text>
+  </g>
+  <text x="40" y="440" font-family="DM Sans" font-size="13" fill="#64748b">Injected issues:</text>
+  <g font-family="DM Sans" font-size="13" fill="#94a3b8">
+    <text x="40" y="460">· missing keys, duplicates</text>
+    <text x="40" y="478">· bad emails, negative prices</text>
+    <text x="40" y="496">· orphan foreign keys</text>
+    <text x="40" y="514">· mixed / invalid dates</text>
+    <text x="40" y="532">· future orders</text>
+  </g>
+
+  <!-- Bronze -->
+  <rect x="280" y="230" width="280" height="440" rx="16" fill="#2a1d12" stroke="#cd7f32" stroke-width="2"/>
+  <rect x="280" y="230" width="280" height="56" rx="16" fill="#cd7f32"/>
+  <rect x="280" y="270" width="280" height="16" fill="#cd7f32"/>
+  <text x="300" y="266" font-family="DM Sans" font-size="22" font-weight="700" fill="#1a0f05">BRONZE</text>
+  <text x="540" y="266" text-anchor="end" font-family="DM Sans" font-size="15" fill="#3b2410">raw · as-is</text>
+  <g font-family="DM Sans" font-size="16" fill="#fde7cf">
+    <text x="300" y="322">All columns read as string</text>
+    <text x="300" y="346" fill="#d6b394" font-size="14">a bad value never breaks ingestion</text>
+    <text x="300" y="386">Lineage columns added</text>
+  </g>
+  <g font-family="DejaVu Sans Mono" font-size="13" fill="#f5c89a">
+    <text x="312" y="410">_ingested_at</text>
+    <text x="312" y="430">_source_file</text>
+    <text x="312" y="450">_batch_id</text>
+  </g>
+  <g font-family="DM Sans" font-size="16" fill="#fde7cf">
+    <text x="300" y="492">Never drops a row</text>
+    <text x="300" y="516" fill="#d6b394" font-size="14">replayable source of truth</text>
+  </g>
+  <rect x="300" y="610" width="96" height="30" rx="8" fill="#3d2a19"/>
+  <text x="348" y="630" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="13" fill="#f5c89a">Parquet</text>
+
+  <!-- Silver -->
+  <rect x="600" y="230" width="330" height="440" rx="16" fill="#1a2030" stroke="#c0c7d1" stroke-width="2"/>
+  <rect x="600" y="230" width="330" height="56" rx="16" fill="#c0c7d1"/>
+  <rect x="600" y="270" width="330" height="16" fill="#c0c7d1"/>
+  <text x="620" y="266" font-family="DM Sans" font-size="22" font-weight="700" fill="#111827">SILVER</text>
+  <text x="910" y="266" text-anchor="end" font-family="DM Sans" font-size="15" fill="#374151">cleaned · validated</text>
+  <g font-family="DM Sans" font-size="16" fill="#e5e7eb">
+    <text x="620" y="320">Trim, cast, normalise casing</text>
+    <text x="620" y="346">Parse 4 timestamp formats</text>
+    <text x="620" y="372">De-duplicate on primary key</text>
+  </g>
+  <!-- DQ engine -->
+  <rect x="616" y="394" width="298" height="256" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="634" y="424" font-family="DM Sans" font-size="16" font-weight="700" fill="#c7d2fe">DQ RULE ENGINE</text>
+  <text x="634" y="446" font-family="DejaVu Sans Mono" font-size="12" fill="#818cf8">config/dq_rules.yaml</text>
+  <g font-family="DejaVu Sans Mono" font-size="13" fill="#e0e7ff">
+    <rect x="634" y="460" width="122" height="26" rx="6" fill="#1e1b4b"/><text x="695" y="478" text-anchor="middle">not_null</text>
+    <rect x="768" y="460" width="130" height="26" rx="6" fill="#1e1b4b"/><text x="833" y="478" text-anchor="middle">regex</text>
+    <rect x="634" y="494" width="122" height="26" rx="6" fill="#1e1b4b"/><text x="695" y="512" text-anchor="middle">range</text>
+    <rect x="768" y="494" width="130" height="26" rx="6" fill="#1e1b4b"/><text x="833" y="512" text-anchor="middle">accepted_values</text>
+    <rect x="634" y="528" width="122" height="26" rx="6" fill="#1e1b4b"/><text x="695" y="546" text-anchor="middle">foreign_key</text>
+    <rect x="768" y="528" width="130" height="26" rx="6" fill="#1e1b4b"/><text x="833" y="546" text-anchor="middle">expression</text>
+  </g>
+  <g font-family="DM Sans" font-size="14" fill="#a5b4fc">
+    <text x="634" y="584">error → quarantine the row</text>
+    <text x="634" y="606">warn  → keep row, count failure</text>
+    <text x="634" y="628">NULL result counts as a failure</text>
+  </g>
+
+  <!-- Gold -->
+  <rect x="1010" y="230" width="330" height="440" rx="16" fill="#2a2410" stroke="#f5c542" stroke-width="2"/>
+  <rect x="1010" y="230" width="330" height="56" rx="16" fill="#f5c542"/>
+  <rect x="1010" y="270" width="330" height="16" fill="#f5c542"/>
+  <text x="1030" y="266" font-family="DM Sans" font-size="22" font-weight="700" fill="#1f1803">GOLD</text>
+  <text x="1320" y="266" text-anchor="end" font-family="DM Sans" font-size="15" fill="#4a3b06">star schema</text>
+  <!-- star schema -->
+  <g stroke="#a1872a" stroke-width="2">
+    <line x1="1175" y1="440" x2="1090" y2="345"/>
+    <line x1="1175" y1="440" x2="1260" y2="345"/>
+    <line x1="1175" y1="440" x2="1175" y2="545"/>
+  </g>
+  <g font-family="DejaVu Sans Mono" font-size="13">
+    <rect x="1100" y="412" width="150" height="56" rx="10" fill="#f5c542"/>
+    <text x="1175" y="437" text-anchor="middle" fill="#1f1803" font-weight="bold">fact_sales</text>
+    <text x="1175" y="456" text-anchor="middle" fill="#4a3b06" font-size="11">grain: order line</text>
+    <rect x="1030" y="318" width="124" height="34" rx="8" fill="#3d3412" stroke="#f5c542"/>
+    <text x="1092" y="340" text-anchor="middle" fill="#fdecb0">dim_customer</text>
+    <rect x="1196" y="318" width="124" height="34" rx="8" fill="#3d3412" stroke="#f5c542"/>
+    <text x="1258" y="340" text-anchor="middle" fill="#fdecb0">dim_product</text>
+    <rect x="1113" y="530" width="124" height="34" rx="8" fill="#3d3412" stroke="#f5c542"/>
+    <text x="1175" y="552" text-anchor="middle" fill="#fdecb0">dim_date</text>
+    <rect x="1030" y="596" width="290" height="34" rx="8" fill="#3d3412" stroke="#a1872a" stroke-dasharray="4 3"/>
+    <text x="1175" y="618" text-anchor="middle" fill="#fdecb0">agg_daily_sales</text>
+  </g>
+  <text x="1175" y="656" text-anchor="middle" font-family="DM Sans" font-size="13" fill="#d9c27a">xxhash64 surrogate keys · gross / net amounts</text>
+
+  <!-- Consumers -->
+  <text x="1390" y="244" font-family="DM Sans" font-size="15" font-weight="700" fill="#94a3b8" letter-spacing="1.5">CONSUMERS</text>
+  <g font-family="DM Sans" font-size="16" fill="#e2e8f0">
+    <rect x="1390" y="262" width="170" height="48" rx="12" fill="#1e293b" stroke="#334155"/><text x="1475" y="292" text-anchor="middle">Power BI</text>
+    <rect x="1390" y="322" width="170" height="48" rx="12" fill="#1e293b" stroke="#334155"/><text x="1475" y="352" text-anchor="middle">SQL analytics</text>
+    <rect x="1390" y="382" width="170" height="48" rx="12" fill="#1e293b" stroke="#334155"/><text x="1475" y="412" text-anchor="middle">ML features</text>
+  </g>
+
+  <!-- main flow arrows -->
+  <g stroke="#94a3b8" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+    <line x1="232" y1="335" x2="274" y2="335"/>
+    <line x1="562" y1="335" x2="594" y2="335"/>
+    <line x1="1342" y1="335" x2="1384" y2="335"/>
+  </g>
+  <line x1="932" y1="335" x2="1004" y2="335" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="968" y="322" text-anchor="middle" font-family="DM Sans" font-size="12" fill="#6ee7b7">valid</text>
+
+  <!-- Quarantine -->
+  <line x1="765" y1="672" x2="765" y2="736" stroke="#f87171" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="776" y="708" font-family="DM Sans" font-size="13" fill="#fca5a5">failed error rules</text>
+  <rect x="600" y="742" width="330" height="128" rx="16" fill="#2a1215" stroke="#ef4444" stroke-width="2"/>
+  <text x="620" y="776" font-family="DM Sans" font-size="20" font-weight="700" fill="#fca5a5">QUARANTINE</text>
+  <text x="620" y="802" font-family="DM Sans" font-size="15" fill="#fecaca">Bad rows kept with the reason they failed</text>
+  <g font-family="DejaVu Sans Mono" font-size="12" fill="#fca5a5">
+    <text x="620" y="830">dq_failed_rules · dq_run_id</text>
+    <text x="620" y="850">dq_table · quarantined_at</text>
+  </g>
+
+  <!-- DQ gate -->
+  <path d="M 930 620 C 970 620, 975 806, 1004 806" stroke="#818cf8" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="944" y="720" font-family="DM Sans" font-size="12" fill="#a5b4fc" transform="rotate(90 944 720)">metrics per rule</text>
+  <rect x="1010" y="742" width="330" height="128" rx="16" fill="#151a38" stroke="#818cf8" stroke-width="2"/>
+  <text x="1030" y="776" font-family="DM Sans" font-size="20" font-weight="700" fill="#c7d2fe">DQ GATE</text>
+  <text x="1030" y="802" font-family="DM Sans" font-size="15" fill="#e0e7ff">Run fails if any error rule's</text>
+  <text x="1030" y="822" font-family="DM Sans" font-size="15" fill="#e0e7ff">failure rate &gt; 10%</text>
+  <text x="1030" y="850" font-family="DejaVu Sans Mono" font-size="12" fill="#a5b4fc">dq_results/latest.json</text>
+  <line x1="1290" y1="740" x2="1290" y2="676" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="1300" y="712" font-family="DM Sans" font-size="13" fill="#6ee7b7">pass → build Gold</text>
+
+  <!-- CI band -->
+  <rect x="40" y="904" width="1520" height="56" rx="14" fill="#161b2e" stroke="#475569"/>
+  <text x="62" y="938" font-family="DM Sans" font-size="17" font-weight="700" fill="#e2e8f0">GITHUB ACTIONS CI</text>
+  <text x="270" y="938" font-family="DM Sans" font-size="16" fill="#94a3b8">ruff lint  ·  12 pytest tests (rules, transforms, end-to-end integrity)  ·  full pipeline smoke run  ·  Python 3.10 / 3.11 / 3.12</text>
+
+  <text x="40" y="1006" font-family="DM Sans" font-size="16" fill="#64748b">Arish Khan  ·  github.com/arish428</text>
+  <text x="1560" y="1006" text-anchor="end" font-family="DM Sans" font-size="16" fill="#64748b">Swap Parquet for Delta Lake to run on Databricks / Microsoft Fabric</text>
+</svg>

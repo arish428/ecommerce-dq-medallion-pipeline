@@ -1,0 +1,50 @@
+# Data-quality rules applied in the Silver layer.
+#
+# severity:
+#   error -> row is moved to the quarantine table and excluded from Silver
+#   warn  -> row stays in Silver; the failure is counted in dq_results
+#
+# Supported rule types:
+#   not_null         column
+#   accepted_values  column, values
+#   range            column, min and/or max (inclusive)
+#   regex            column, pattern
+#   foreign_key      column, ref_table, ref_column (checked against the *valid* Silver ref table)
+#   expression       expr (any Spark SQL boolean expression)
+
+customers:
+  primary_key: [customer_id]
+  rules:
+    - {name: customer_id_not_null, type: not_null, column: customer_id, severity: error}
+    - {name: email_format, type: regex, column: email, pattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$', severity: error}
+    - {name: country_not_null, type: not_null, column: country, severity: warn}
+
+products:
+  primary_key: [product_id]
+  rules:
+    - {name: product_id_not_null, type: not_null, column: product_id, severity: error}
+    - {name: price_positive, type: range, column: unit_price, min: 0.01, severity: error}
+    - {name: category_known, type: accepted_values, column: category,
+       values: [electronics, home, fashion, beauty, sports, books], severity: warn}
+
+orders:
+  primary_key: [order_id]
+  rules:
+    - {name: order_id_not_null, type: not_null, column: order_id, severity: error}
+    - {name: order_ts_parsable, type: not_null, column: order_ts, severity: error}
+    - {name: status_valid, type: accepted_values, column: status,
+       values: [placed, shipped, delivered, cancelled, returned], severity: error}
+    - {name: customer_exists, type: foreign_key, column: customer_id,
+       ref_table: customers, ref_column: customer_id, severity: error}
+    - {name: order_not_in_future, type: expression, expr: 'order_ts IS NULL OR order_ts <= current_timestamp()', severity: error}
+
+order_items:
+  primary_key: [order_item_id]
+  rules:
+    - {name: order_item_id_not_null, type: not_null, column: order_item_id, severity: error}
+    - {name: quantity_positive, type: range, column: quantity, min: 1, max: 1000, severity: error}
+    - {name: discount_in_range, type: range, column: discount_pct, min: 0, max: 0.9, severity: error}
+    - {name: order_exists, type: foreign_key, column: order_id,
+       ref_table: orders, ref_column: order_id, severity: error}
+    - {name: product_exists, type: foreign_key, column: product_id,
+       ref_table: products, ref_column: product_id, severity: error}
